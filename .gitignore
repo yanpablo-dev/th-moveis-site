@@ -1,0 +1,17 @@
+# ferramentas locais (Firebase CLI instalado com o Node portátil)
+ferramentas/
+node_modules/
+firebase.cmd
+publicar/
+
+# Firebase
+.firebase/
+firebase-debug.log
+*-debug.log
+
+# vídeo bruto (a cópia do README fica em docs/)
+/apresentacao-th-moveis.mp4
+
+# sistema
+Thumbs.db
+.DS_Store

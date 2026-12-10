@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TH Móveis Planejados</title>
+<meta name="description" content="TH Móveis Planejados — móveis planejados com personalidade. Beleza, qualidade e funcionalidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ IDENTIDADE (troque aqui se quiser ajustar as cores) ============ */
+:root{
+  --preto:#0b0a08;
+  --preto-2:#14120e;
+  --preto-3:#1d1a14;
+  --ouro:#c9a55a;
+  --ouro-claro:#ecd39b;
+  --ouro-escuro:#8a6a2e;
+  --creme:#f3ead8;
+  --texto:#d9d1c1;
+  --texto-suave:#9a917f;
+  --linha:rgba(201,165,90,.22);
+  --grad-ouro:linear-gradient(135deg,#8a6a2e 0%,#ecd39b 35%,#c9a55a 55%,#f6e3b4 75%,#a07c38 100%);
+  --instagram:"https://www.instagram.com/thmoveis__/";
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--texto);font-family:Montserrat,system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ouro);color:var(--preto)}
+.serif{font-family:Barlow,"Segoe UI",sans-serif}
+.ouro-txt{background:var(--grad-ouro);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 6s ease-in-out infinite}
+@keyframes brilho{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ============ PRELOADER ============ */
+#loader{position:fixed;inset:0;background:var(--preto);z-index:999;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+#loader.fim{opacity:0;visibility:hidden}
+#loader svg{width:150px;height:150px}
+#loader .trace{fill:none;stroke:url(#gL);stroke-width:2.4;stroke-dasharray:420;stroke-dashoffset:420;animation:desenha 1.8s cubic-bezier(.65,0,.35,1) forwards}
+#loader .trace:nth-child(3){animation-delay:.25s}
+#loader .trace:nth-child(4){animation-delay:.5s}
+#loader small{display:block;text-align:center;letter-spacing:.6em;font-size:.68rem;color:var(--ouro);margin-top:18px;opacity:0;animation:aparece 1s .9s forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:1}}
+
+/* ============ CURSOR ============ */
+.cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:998;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor{width:38px;height:38px;border:1px solid var(--ouro);transition:width .3s,height .3s,background .3s,border-color .3s;mix-blend-mode:difference}
+.cursor-dot{width:5px;height:5px;background:var(--ouro-claro)}
+.cursor.grande{width:78px;height:78px;background:rgba(201,165,90,.12);border-color:var(--ouro-claro)}
+@media (hover:none){.cursor,.cursor-dot{display:none}}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solida{background:rgba(11,10,8,.82);backdrop-filter:blur(14px);padding:14px 5vw;border-color:var(--linha)}
+.marca{display:flex;align-items:center;gap:12px}
+.marca svg{width:42px;height:42px}
+.marca b{white-space:nowrap;font-family:Barlow,"Segoe UI",sans-serif;font-size:1.35rem;font-weight:600;letter-spacing:.12em;color:var(--creme);line-height:1}
+.marca span{display:block;font-size:.55rem;letter-spacing:.45em;color:var(--ouro);margin-top:4px}
+.menu{display:flex;gap:34px;align-items:center}
+.menu a{white-space:nowrap;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;position:relative;color:var(--texto)}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--ouro);transition:width .4s}
+.menu a:not(.btn):hover::after{width:100%}
+.burger{display:none;background:none;border:0;width:34px;height:22px;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;right:0;height:1.5px;background:var(--ouro);transition:.4s}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:10px}.burger i:nth-child(3){top:20px}
+.burger.on i:nth-child(1){top:10px;transform:rotate(45deg)}.burger.on i:nth-child(2){opacity:0}.burger.on i:nth-child(3){top:10px;transform:rotate(-45deg)}
+
+/* ============ BOTÕES ============ */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 30px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;border:1px solid var(--ouro);color:var(--ouro-claro);position:relative;overflow:hidden;cursor:pointer;background:transparent;font-family:inherit;transition:color .5s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--grad-ouro);transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:var(--preto)}
+.btn:hover::before{transform:translateY(0)}
+.btn.cheio{background:var(--grad-ouro);color:var(--preto);border-color:transparent}
+.btn.cheio::before{background:var(--creme)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn{isolation:isolate}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;position:relative;display:grid;align-items:center;padding:140px 5vw 80px;overflow:hidden}
+#particulas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(201,165,90,.13),transparent 60%),linear-gradient(180deg,transparent 70%,var(--preto));pointer-events:none}
+.hero-conteudo{position:relative;z-index:2;max-width:1100px}
+.selo{display:inline-flex;align-items:center;gap:14px;font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--ouro);margin-bottom:28px}
+.selo::before{content:"";width:46px;height:1px;background:var(--ouro)}
+.hero h1{font-family:Barlow,"Segoe UI",sans-serif;font-weight:400;font-size:clamp(3rem,8.4vw,8.2rem);line-height:.95;color:var(--creme);letter-spacing:-.01em}
+.hero h1 .linha{display:block;overflow:hidden}
+.hero h1 .linha span{display:inline-block;transform:translateY(110%);transition:transform 1.3s cubic-bezier(.16,1,.3,1)}
+.hero h1 em{font-style:italic}
+body.pronto .hero h1 .linha span{transform:none}
+body.pronto .hero h1 .linha:nth-child(2) span{transition-delay:.12s}
+body.pronto .hero h1 .linha:nth-child(3) span{transition-delay:.24s}
+.hero p.sub{max-width:520px;margin:34px 0 44px;font-size:1.02rem;color:var(--texto-suave)}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:18px}
+.rolar{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.6rem;letter-spacing:.4em;color:var(--texto-suave)}
+.rolar i{width:1px;height:54px;background:linear-gradient(var(--ouro),transparent);animation:desce 2s infinite}
+@keyframes desce{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.monograma-bg{position:absolute;right:-4vw;top:50%;transform:translateY(-50%);width:min(52vw,720px);opacity:.07;z-index:1;pointer-events:none}
+
+/* ============ SEÇÕES ============ */
+section{position:relative;padding:130px 5vw}
+.cab{max-width:760px;margin-bottom:70px}
+.cab h2{font-family:Barlow,"Segoe UI",sans-serif;font-weight:400;font-size:clamp(2.3rem,5vw,4.3rem);line-height:1.04;color:var(--creme);margin-top:6px}
+.cab p{margin-top:22px;color:var(--texto-suave);max-width:560px}
+.revelar{opacity:0;transform:translateY(50px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.revelar.visivel{opacity:1;transform:none}
+
+/* faixa */
+.faixa{padding:26px 0;border-block:1px solid var(--linha);overflow:hidden;background:var(--preto-2)}
+.faixa-trilho{display:flex;gap:60px;width:max-content;animation:corre 38s linear infinite}
+.faixa span{font-family:Barlow,"Segoe UI",sans-serif;font-size:2rem;font-style:italic;color:var(--creme);white-space:nowrap;display:flex;align-items:center;gap:60px}
+.faixa span::after{content:"✦";color:var(--ouro);font-style:normal;font-size:1rem}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ============ SHOWROOM 3D ============ */
+.showroom{background:radial-gradient(ellipse at 50% 0%,#1f1a11 0%,var(--preto) 65%)}
+.palco{display:grid;grid-template-columns:1fr 340px;gap:0;border:1px solid var(--linha);background:var(--preto-2);min-height:620px}
+#cena{position:relative;min-height:620px;cursor:grab;overflow:hidden}
+#cena:active{cursor:grabbing}
+#cena canvas{display:block;width:100%!important;height:100%!important;position:absolute;inset:0}
+.dica{position:absolute;left:22px;bottom:20px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--texto-suave);display:flex;gap:10px;align-items:center;pointer-events:none;z-index:2}
+.dica b{width:8px;height:8px;border-radius:50%;background:var(--ouro);box-shadow:0 0 12px var(--ouro);animation:pulsa 1.6s infinite}
+@keyframes pulsa{50%{opacity:.25}}
+.balao{position:absolute;pointer-events:none;z-index:3;background:rgba(11,10,8,.9);border:1px solid var(--ouro);color:var(--ouro-claro);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;padding:7px 12px;transform:translate(14px,14px);opacity:0;transition:opacity .2s;white-space:nowrap}
+.sem3d{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:var(--texto-suave)}
+.painel{border-left:1px solid var(--linha);padding:34px 30px;display:flex;flex-direction:column;gap:30px}
+.painel h3{font-family:Barlow,"Segoe UI",sans-serif;font-size:1.7rem;font-weight:500;color:var(--creme);line-height:1.1}
+.painel h4{font-size:.64rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro);font-weight:500;margin-bottom:14px}
+.amostras{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.amostra{aspect-ratio:1;border:1px solid var(--linha);cursor:pointer;position:relative;transition:transform .3s,border-color .3s}
+.amostra:hover{transform:translateY(-3px)}
+.amostra.ativa{border-color:var(--ouro-claro);box-shadow:0 0 0 3px var(--preto-2),0 0 0 4px var(--ouro)}
+.amostra em{position:absolute;left:0;right:0;top:calc(100% + 6px);text-align:center;font-style:normal;font-size:.56rem;letter-spacing:.08em;color:var(--texto-suave)}
+.chaves{display:flex;flex-direction:column;gap:12px}
+.chave{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;cursor:pointer;user-select:none;padding:10px 0;border-bottom:1px solid rgba(201,165,90,.1)}
+.chave input{display:none}
+.chave i{width:42px;height:22px;border-radius:20px;background:var(--preto-3);border:1px solid var(--linha);position:relative;transition:.35s}
+.chave i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--texto-suave);transition:.35s}
+.chave input:checked+i{background:rgba(201,165,90,.25);border-color:var(--ouro)}
+.chave input:checked+i::after{left:22px;background:var(--ouro-claro);box-shadow:0 0 10px var(--ouro)}
+.painel .btn{justify-content:center;width:100%}
+
+/* ============ AMBIENTES ============ */
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.card{background:var(--preto);padding:46px 38px 50px;position:relative;overflow:hidden;transform-style:preserve-3d;transition:background .5s;min-height:330px;display:flex;flex-direction:column}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(201,165,90,.18),transparent 55%);opacity:0;transition:opacity .4s}
+.card:hover::before{opacity:1}
+.card .n{font-family:Barlow,"Segoe UI",sans-serif;font-size:.95rem;color:var(--ouro);letter-spacing:.2em}
+.card svg{width:64px;height:64px;margin:30px 0 26px;stroke:var(--ouro);fill:none;stroke-width:1.2;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.card:hover svg{transform:translateY(-6px) scale(1.08)}
+.card h3{font-family:Barlow,"Segoe UI",sans-serif;font-weight:500;font-size:1.9rem;color:var(--creme);line-height:1.1;margin-bottom:12px}
+.card p{font-size:.88rem;color:var(--texto-suave)}
+.card .seta{margin-top:auto;padding-top:26px;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro);display:flex;align-items:center;gap:10px;opacity:0;transform:translateX(-12px);transition:.5s}
+.card:hover .seta{opacity:1;transform:none}
+
+/* ============ PORTFÓLIO ============ */
+.portfolio{padding-inline:0;background:var(--preto-2)}
+.portfolio .cab{padding-inline:5vw}
+.trilho-wrap{overflow:hidden;cursor:grab}
+.trilho{display:flex;gap:28px;padding:0 5vw 20px;width:max-content;will-change:transform}
+.peca{width:min(78vw,430px);flex:none;user-select:none}
+.peca .foto{aspect-ratio:4/5;position:relative;overflow:hidden;border:1px solid var(--linha)}
+.peca .foto>div,.peca .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.peca:hover .foto>div,.peca:hover .foto img{transform:scale(1.07)}
+.peca .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,10,8,.85));pointer-events:none}
+.peca .tag{position:absolute;top:18px;left:18px;z-index:2;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;padding:6px 12px;background:rgba(11,10,8,.7);border:1px solid var(--linha);color:var(--ouro-claro)}
+.peca h3{font-family:Barlow,"Segoe UI",sans-serif;font-weight:500;font-size:1.65rem;color:var(--creme);margin-top:20px}
+.peca p{font-size:.82rem;color:var(--texto-suave)}
+/* ilustrações dos projetos (troque por fotos reais com <img src="...">) */
+.il{background:#151209}
+.il svg{width:100%;height:100%}
+.progresso{margin:40px 5vw 0;height:1px;background:var(--linha);position:relative}
+.progresso i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--grad-ouro)}
+
+/* ============ PROCESSO ============ */
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;position:relative}
+.etapas::before{content:"";position:absolute;top:34px;left:0;right:0;height:1px;background:var(--linha)}
+.etapas .barra{position:absolute;top:34px;left:0;height:1px;width:0;background:var(--grad-ouro);transition:width 2.4s cubic-bezier(.65,0,.35,1)}
+.etapas.visivel .barra{width:100%}
+.etapa .bola{width:68px;height:68px;border-radius:50%;border:1px solid var(--ouro);background:var(--preto);display:grid;place-items:center;font-family:Barlow,"Segoe UI",sans-serif;font-size:1.5rem;color:var(--ouro-claro);position:relative;z-index:2;margin-bottom:30px;transition:background .5s,color .5s}
+.etapa:hover .bola{background:var(--ouro);color:var(--preto)}
+.etapa h3{font-family:Barlow,"Segoe UI",sans-serif;font-weight:500;font-size:1.6rem;color:var(--creme);margin-bottom:10px}
+.etapa p{font-size:.86rem;color:var(--texto-suave)}
+
+/* ============ PILARES ============ */
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;text-align:center}
+.pilar .icone{font-family:Barlow,"Segoe UI",sans-serif;font-size:4.4rem;font-style:italic;line-height:1}
+.pilar h3{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--creme);font-weight:500;margin:18px 0 12px}
+.pilar p{font-size:.88rem;color:var(--texto-suave);max-width:300px;margin:auto}
+
+/* ============ CONTATO ============ */
+.contato{text-align:center;padding:170px 5vw;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,rgba(201,165,90,.2),transparent 60%),var(--preto)}
+.contato h2{font-family:Barlow,"Segoe UI",sans-serif;font-weight:400;font-size:clamp(2.6rem,7vw,6.4rem);line-height:1;color:var(--creme);max-width:1000px;margin:20px auto 30px}
+.contato p{color:var(--texto-suave);max-width:520px;margin:0 auto 50px}
+.botao-mag{display:inline-block}
+.botao-ig{font-size:.82rem;padding:22px 44px}
+.aneis{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.aneis i{position:absolute;left:50%;top:50%;border:1px solid var(--linha);border-radius:50%;transform:translate(-50%,-50%);animation:anel 6s linear infinite}
+.aneis i:nth-child(2){animation-delay:2s}.aneis i:nth-child(3){animation-delay:4s}
+@keyframes anel{from{width:0;height:0;opacity:1}to{width:1100px;height:1100px;opacity:0}}
+
+footer{border-top:1px solid var(--linha);padding:40px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:.74rem;color:var(--texto-suave)}
+footer a{color:var(--ouro)}
+
+/* botão flutuante */
+.flutuante{position:fixed;right:26px;bottom:26px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--grad-ouro);display:grid;place-items:center;box-shadow:0 10px 40px rgba(201,165,90,.35);transition:transform .4s;transform:scale(0)}
+.flutuante.on{transform:scale(1)}
+.flutuante:hover{transform:scale(1.1) rotate(-8deg)}
+.flutuante svg{width:26px;height:26px;stroke:var(--preto)}
+.flutuante::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--ouro);animation:pulsa 2s infinite}
+
+/* ============ FONTE (Barlow) ============ */
+em,.faixa span,.pilar .icone{font-style:normal!important}
+.hero h1{font-weight:500;font-size:clamp(2.8rem,7vw,6.6rem);line-height:1.02;letter-spacing:-.02em}
+.cab h2,.contato h2{font-weight:500;letter-spacing:-.015em;line-height:1.08}
+.cab h2{font-size:clamp(2rem,4.4vw,3.8rem)}
+.contato h2{font-size:clamp(2.3rem,6vw,5.4rem)}
+.card h3,.peca h3,.etapa h3,.painel h3{font-weight:500;letter-spacing:-.005em}
+.card h3{font-size:1.6rem}.peca h3,.etapa h3{font-size:1.4rem}.painel h3{font-size:1.45rem}
+.pilar .icone{font-size:3.2rem;font-weight:500;letter-spacing:-.02em}
+.faixa span{font-weight:400;font-size:1.7rem}
+.marca b{font-weight:600;letter-spacing:.14em}
+
+/* ============ RESPONSIVO ============ */
+@media (max-height:760px){.rolar{display:none}}
+@media (max-width:1100px) and (min-width:901px){.menu{gap:22px}.menu a{letter-spacing:.14em}}
+@media (max-width:900px){.menu{position:fixed;inset:0;background:rgba(11,10,8,.97);flex-direction:column;justify-content:center;gap:34px;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}.menu.aberto{transform:none}.menu a{font-size:.95rem}.burger{display:block;z-index:3}}
+@media (max-width:1000px){
+  .palco{grid-template-columns:1fr}
+  .painel{border-left:0;border-top:1px solid var(--linha)}
+  #cena{min-height:460px}
+  .grade{grid-template-columns:1fr 1fr}
+  .etapas{grid-template-columns:1fr 1fr}
+  .etapas::before,.etapas .barra{display:none}
+}
+@media (max-width:760px){
+  .menu{position:fixed;inset:0;background:rgba(11,10,8,.97);flex-direction:column;justify-content:center;gap:34px;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+  .menu.aberto{transform:none}
+  .menu a{font-size:.95rem}
+  .burger{display:block;z-index:3}
+  section{padding:90px 6vw}
+  .grade,.etapas,.pilares{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .monograma-bg{width:90vw;opacity:.05}
+  #cena{min-height:380px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- gradiente dourado reutilizado nos SVGs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6a2e"/><stop offset=".35" stop-color="#ecd39b"/>
+      <stop offset=".6" stop-color="#c9a55a"/><stop offset=".8" stop-color="#f6e3b4"/><stop offset="1" stop-color="#a07c38"/>
+    </linearGradient>
+    <symbol id="monograma" viewBox="0 0 120 120">
+      <path d="M18 32 Q60 22 102 32" fill="none" stroke="url(#gL)" stroke-width="3"/>
+      <path d="M44 30 V88 M36 88 H52" fill="none" stroke="url(#gL)" stroke-width="4"/>
+      <path d="M70 30 V88 M62 88 H78 M86 30 V88 M78 88 H94 M70 58 H86" fill="none" stroke="url(#gL)" stroke-width="4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="loader">
+  <div>
+    <svg viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(201,165,90,.15)" stroke-width="1"/>
+      <path class="trace" d="M18 32 Q60 22 102 32"/>
+      <path class="trace" d="M44 30 V88 M36 88 H52"/>
+      <path class="trace" d="M70 30 V88 M62 88 H78 M86 30 V88 M78 88 H94 M70 58 H86"/>
+    </svg>
+    <small>TH MÓVEIS</small>
+  </div>
+</div>
+
+<div class="cursor"></div><div class="cursor-dot"></div>
+
+<nav id="nav">
+  <a href="#topo" class="marca">
+    <svg><use href="#monograma"/></svg>
+    <div><b>TH MÓVEIS</b><span>PLANEJADOS</span></div>
+  </a>
+  <button class="burger" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+  <div class="menu">
+    <a href="#showroom">Showroom</a>
+    <a href="#ambientes">Ambientes</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#processo">Processo</a>
+    <a class="btn ig-link" target="_blank" rel="noopener">Entrar em contato</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="topo">
+  <canvas id="particulas"></canvas>
+  <svg class="monograma-bg" viewBox="0 0 120 120"><use href="#monograma"/></svg>
+  <div class="hero-conteudo">
+    <div class="selo">Móveis planejados</div>
+    <h1>
+      <span class="linha"><span>Móveis com</span></span>
+      <span class="linha"><span><em class="ouro-txt">personalidade</em>,</span></span>
+      <span class="linha"><span>feitos para você.</span></span>
+    </h1>
+    <p class="sub">Projetos que combinam com você. Cada ambiente é desenhado sob medida, unindo beleza, qualidade e funcionalidade em cada detalhe.</p>
+    <div class="hero-acoes">
+      <a class="btn cheio ig-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".8" fill="currentColor"/></svg>
+        Entrar em contato
+      </a>
+      <a class="btn" href="#showroom">Explorar o showroom</a>
+    </div>
+  </div>
+  <div class="rolar">ROLE<i></i></div>
+</header>
+
+<div class="faixa"><div class="faixa-trilho" id="faixa">
+  <span>Cozinhas planejadas</span><span>Dormitórios</span><span>Closets</span><span>Home office</span><span>Salas &amp; painéis</span><span>Banheiros</span><span>Área gourmet</span>
+</div></div>
+
+<!-- ============ SHOWROOM 3D ============ -->
+<section class="showroom" id="showroom">
+  <div class="cab revelar">
+    <div class="selo">Showroom interativo</div>
+    <h2>Abra as portas. <em class="ouro-txt serif">Sinta o projeto.</em></h2>
+    <p>Gire o ambiente arrastando, use a roda do mouse para aproximar e clique nas portas, gavetas e basculantes para abrir. Troque o acabamento e acenda a iluminação de LED.</p>
+  </div>
+  <div class="palco revelar">
+    <div id="cena">
+      <div class="dica"><b></b>Clique nos móveis</div>
+      <div class="balao" id="balao">Abrir</div>
+      <div class="sem3d" id="sem3d">Seu navegador não conseguiu carregar o showroom.</div>
+    </div>
+    <aside class="painel">
+      <div>
+        <h4>Ambiente</h4>
+        <h3 class="serif">Cozinha planejada<br><em class="ouro-txt">Linha Assinatura</em></h3>
+      </div>
+      <div>
+        <h4>Acabamento</h4>
+        <div class="amostras" id="amostras"></div>
+      </div>
+      <div style="margin-top:14px">
+        <h4>Controles</h4>
+        <div class="chaves">
+          <label class="chave">Iluminação de LED <input type="checkbox" id="chLed" checked><i></i></label>
+          <label class="chave">Rotação automática <input type="checkbox" id="chGiro" checked><i></i></label>
+          <label class="chave">Puxadores dourados <input type="checkbox" id="chPux" checked><i></i></label>
+        </div>
+      </div>
+      <button class="btn" id="btAbrir">Abrir tudo</button>
+      <a class="btn cheio ig-link" target="_blank" rel="noopener">Quero um projeto assim</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ AMBIENTES ============ -->
+<section id="ambientes">
+  <div class="cab revelar">
+    <div class="selo">O que fazemos</div>
+    <h2>Cada ambiente, <em class="ouro-txt">sob medida</em>.</h2>
+    <p>Do primeiro esboço à montagem, desenhamos móveis que aproveitam cada centímetro e refletem o seu estilo.</p>
+  </div>
+  <div class="grade revelar">
+    <a class="card ig-link" target="_blank" rel="noopener"><span class="n">01</span>
+      <svg viewBox="0 0 64 64"><rect x="6" y="30" width="52" height="26"/><path d="M6 30h52M19 30v26M32 30v26M45 30v26M6 8h52v14H6zM16 36v6M28 36v6"/></svg>
+      <h3>Cozinhas</h3><p>Funcionalidade para o dia a dia com acabamento de vitrine.</p><span class="seta">Solicitar projeto →</span></a>
+    <a class="card ig-link" target="_blank" rel="noopener"><span class="n">02</span>
+      <svg viewBox="0 0 64 64"><path d="M6 44h52v10H6zM10 44V30h44v14M14 30v-8h16v8M34 30v-8h16v8M8 54v4M56 54v4"/></svg>
+      <h3>Dormitórios</h3><p>Cabeceiras, guarda-roupas e painéis que trazem aconchego.</p><span class="seta">Solicitar projeto →</span></a>
+    <a class="card ig-link" target="_blank" rel="noopener"><span class="n">03</span>
+      <svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52"/><path d="M24 6v52M42 6v52M6 20h18M10 26h10M28 14h10M30 14v8M36 14v8M42 40h16M42 48h16"/></svg>
+      <h3>Closets</h3><p>Organização inteligente, iluminação e portas de vidro.</p><span class="seta">Solicitar projeto →</span></a>
+    <a class="card ig-link" target="_blank" rel="noopener"><span class="n">04</span>
+      <svg viewBox="0 0 64 64"><path d="M4 34h56M10 34v22M54 34v22M38 34v22h16M38 45h16M20 16h24v14H20zM32 30v4"/></svg>
+      <h3>Home office</h3><p>Espaços de trabalho produtivos e bonitos de verdade.</p><span class="seta">Solicitar projeto →</span></a>
+    <a class="card ig-link" target="_blank" rel="noopener"><span class="n">05</span>
+      <svg viewBox="0 0 64 64"><rect x="6" y="8" width="52" height="30"/><rect x="16" y="14" width="32" height="18"/><path d="M4 46h56v10H4zM20 46v10M44 46v10"/></svg>
+      <h3>Salas &amp; painéis</h3><p>Painéis de TV, racks e estantes com presença marcante.</p><span class="seta">Solicitar projeto →</span></a>
+    <a class="card ig-link" target="_blank" rel="noopener"><span class="n">06</span>
+      <svg viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="22" rx="2"/><path d="M8 34h48v20H8zM8 44h48M32 34v20M28 40h-2M38 40h-2"/></svg>
+      <h3>Banheiros</h3><p>Gabinetes e espelheiras resistentes à umidade.</p><span class="seta">Solicitar projeto →</span></a>
+  </div>
+</section>
+
+<!-- ============ PORTFÓLIO ============ -->
+<section class="portfolio" id="portfolio">
+  <div class="cab revelar">
+    <div class="selo">Portfólio</div>
+    <h2>Projetos que <em class="ouro-txt">contam histórias</em>.</h2>
+    <p>Arraste para o lado e conheça alguns estilos. Veja todos os projetos realizados no nosso Instagram.</p>
+  </div>
+  <div class="trilho-wrap" id="trilhoWrap"><div class="trilho" id="trilho"></div></div>
+  <div class="progresso"><i id="progresso"></i></div>
+</section>
+
+<!-- ============ PROCESSO ============ -->
+<section id="processo">
+  <div class="cab revelar">
+    <div class="selo">Como trabalhamos</div>
+    <h2>Da ideia ao <em class="ouro-txt">ambiente pronto</em>.</h2>
+  </div>
+  <div class="etapas revelar" id="etapas">
+    <i class="barra"></i>
+    <div class="etapa"><div class="bola">I</div><h3>Conversa</h3><p>Entendemos sua rotina, seu gosto e as medidas do espaço.</p></div>
+    <div class="etapa"><div class="bola">II</div><h3>Projeto</h3><p>Você visualiza cada detalhe antes de qualquer corte.</p></div>
+    <div class="etapa"><div class="bola">III</div><h3>Produção</h3><p>Materiais selecionados e fabricação com precisão.</p></div>
+    <div class="etapa"><div class="bola">IV</div><h3>Montagem</h3><p>Instalação cuidadosa e ambiente entregue limpo.</p></div>
+  </div>
+</section>
+
+<section style="background:var(--preto-2);border-block:1px solid var(--linha)">
+  <div class="pilares revelar">
+    <div class="pilar"><div class="icone ouro-txt">Beleza</div><h3>Design autoral</h3><p>Composições elegantes que valorizam o seu ambiente.</p></div>
+    <div class="pilar"><div class="icone ouro-txt">Qualidade</div><h3>Materiais nobres</h3><p>Ferragens e chapas escolhidas para durar.</p></div>
+    <div class="pilar"><div class="icone ouro-txt">Função</div><h3>Cada centímetro</h3><p>Soluções inteligentes para a sua rotina.</p></div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="contato" id="contato">
+  <div class="aneis"><i></i><i></i><i></i></div>
+  <div class="selo" style="justify-content:center">Vamos conversar</div>
+  <h2 class="revelar">Vamos projetar o <em class="ouro-txt">seu ambiente</em>?</h2>
+  <p class="revelar">Mande uma mensagem no Instagram e conte o que você imagina. A gente transforma em projeto.</p>
+  <div class="botao-mag revelar" id="mag">
+    <a class="btn cheio botao-ig ig-link" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".8" fill="currentColor"/></svg>
+      Entrar em contato aqui
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="marca"><svg><use href="#monograma"/></svg><div><b>TH MÓVEIS</b><span>PLANEJADOS</span></div></div>
+  <div>© <span id="ano"></span> TH Móveis Planejados · <a class="ig-link" target="_blank" rel="noopener">@thmoveis__</a></div>
+</footer>
+
+<a class="flutuante ig-link" target="_blank" rel="noopener" aria-label="Instagram">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ======================= CONFIGURAÇÃO ======================= */
+const INSTAGRAM = "https://www.instagram.com/thmoveis__/";
+document.querySelectorAll(".ig-link").forEach(a => a.href = INSTAGRAM);
+document.getElementById("ano").textContent = new Date().getFullYear();
+const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ======================= PRELOADER ======================= */
+addEventListener("load", () => setTimeout(() => {
+  document.getElementById("loader").classList.add("fim");
+  document.body.classList.add("pronto");
+}, 1700));
+
+/* ======================= CURSOR ======================= */
+(() => {
+  const c = document.querySelector(".cursor"), d = document.querySelector(".cursor-dot");
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  addEventListener("mousemove", e => { x = e.clientX; y = e.clientY; d.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; });
+  (function loop(){ cx += (x - cx) * .16; cy += (y - cy) * .16; c.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+  document.querySelectorAll("a,button,.amostra,.chave,.peca").forEach(el => {
+    el.addEventListener("mouseenter", () => c.classList.add("grande"));
+    el.addEventListener("mouseleave", () => c.classList.remove("grande"));
+  });
+})();
+
+/* ======================= NAV ======================= */
+const nav = document.getElementById("nav"), flut = document.querySelector(".flutuante");
+addEventListener("scroll", () => {
+  nav.classList.toggle("solida", scrollY > 40);
+  flut.classList.toggle("on", scrollY > innerHeight * .8);
+}, { passive: true });
+const burger = document.querySelector(".burger"), menu = document.querySelector(".menu");
+burger.onclick = () => { burger.classList.toggle("on"); menu.classList.toggle("aberto"); };
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { burger.classList.remove("on"); menu.classList.remove("aberto"); }));
+
+/* ======================= REVELAR AO ROLAR ======================= */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".revelar").forEach(el => io.observe(el));
+
+/* faixa infinita: duplica o conteúdo */
+const faixa = document.getElementById("faixa"); faixa.innerHTML += faixa.innerHTML;
+
+/* ======================= PARTÍCULAS DOURADAS ======================= */
+(() => {
+  const cv = document.getElementById("particulas"), ctx = cv.getContext("2d");
+  let w, h, pts = [], mx = -999, my = -999;
+  function tam(){ w = cv.width = cv.offsetWidth * devicePixelRatio; h = cv.height = cv.offsetHeight * devicePixelRatio;
+    const n = Math.min(110, Math.floor(w * h / 16000));
+    pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.6 + .4 })); }
+  tam(); addEventListener("resize", tam);
+  cv.parentElement.addEventListener("mousemove", e => { const r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) * devicePixelRatio; my = (e.clientY - r.top) * devicePixelRatio; });
+  const lim = 130 * devicePixelRatio;
+  (function anima(){
+    ctx.clearRect(0, 0, w, h);
+    for (const p of pts) {
+      const dx = p.x - mx, dy = p.y - my, dd = Math.hypot(dx, dy);
+      if (dd < 160) { p.vx += dx / dd * .05; p.vy += dy / dd * .05; }
+      p.vx *= .99; p.vy *= .99; p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * devicePixelRatio, 0, 7); ctx.fillStyle = "rgba(236,211,155,.75)"; ctx.fill();
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < lim) { ctx.strokeStyle = `rgba(201,165,90,${(1 - d / lim) * .22})`; ctx.lineWidth = devicePixelRatio * .6; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    if (!reduzido) requestAnimationFrame(anima);
+  })();
+})();
+
+/* ======================= CARDS COM BRILHO E INCLINAÇÃO ======================= */
+document.querySelectorAll(".card").forEach(c => {
+  c.addEventListener("mousemove", e => {
+    const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    c.style.setProperty("--mx", px * 100 + "%"); c.style.setProperty("--my", py * 100 + "%");
+    c.style.transform = `perspective(900px) rotateY(${(px - .5) * 8}deg) rotateX(${(.5 - py) * 8}deg)`;
+  });
+  c.addEventListener("mouseleave", () => c.style.transform = "");
+});
+
+/* ======================= BOTÃO MAGNÉTICO ======================= */
+(() => {
+  const m = document.getElementById("mag");
+  m.parentElement.addEventListener("mousemove", e => {
+    const r = m.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    if (Math.hypot(dx, dy) < 220) m.style.transform = `translate(${dx * .25}px,${dy * .35}px)`; else m.style.transform = "";
+  });
+  m.parentElement.addEventListener("mouseleave", () => m.style.transform = "");
+  m.style.transition = "transform .35s cubic-bezier(.16,1,.3,1)";
+})();
+
+/* ======================= PORTFÓLIO (ilustrações vetoriais) =======================
+   Para usar fotos reais, troque "il" por: img: "fotos/cozinha.jpg"                  */
+const projetos = [
+  { tag: "Cozinha", t: "Cozinha Noir & Ouro", d: "Laca preta, puxadores dourados e LED embutido.", il: "cozinha" },
+  { tag: "Dormitório", t: "Suíte Carvalho", d: "Cabeceira ripada e painel com nichos iluminados.", il: "quarto" },
+  { tag: "Closet", t: "Closet Vitrine", d: "Portas de vidro reflecta e iluminação em perfil.", il: "closet" },
+  { tag: "Sala", t: "Painel Living", d: "Painel ripado do piso ao teto com rack suspenso.", il: "sala" },
+  { tag: "Home office", t: "Escritório Nogueira", d: "Bancada contínua e estante com nichos.", il: "office" },
+  { tag: "Banheiro", t: "Lavabo Mármore", d: "Gabinete suspenso e espelho com moldura.", il: "banho" }
+];
+const G = "url(#gL)";
+const desenhos = {
+  cozinha: `<rect x="0" y="0" width="400" height="500" fill="#17130c"/><rect x="40" y="70" width="320" height="110" fill="#0e0c08" stroke="${G}"/><path d="M120 70v110M200 70v110M280 70v110" stroke="${G}"/><rect x="40" y="186" width="320" height="4" fill="#f6e3b4" opacity=".7"/><rect x="40" y="190" width="320" height="120" fill="#f6e3b4" opacity=".06"/><rect x="30" y="310" width="340" height="10" fill="#2a251c"/><rect x="40" y="320" width="320" height="140" fill="#0e0c08" stroke="${G}"/><path d="M120 320v140M200 320v140M280 320v140M200 366h80M200 412h80" stroke="${G}"/><path d="M100 340v30M140 340v30M230 343h20M230 389h20M230 435h20M300 340v30" stroke="${G}" stroke-width="3"/>`,
+  quarto: `<rect width="400" height="500" fill="#1a150d"/>${Array.from({length:18},(_,i)=>`<rect x="${40+i*18}" y="60" width="10" height="240" fill="#3a2a17"/>`).join("")}<rect x="30" y="300" width="340" height="60" fill="#2b2015" stroke="${G}"/><rect x="50" y="270" width="120" height="40" rx="8" fill="#e9dcc2"/><rect x="230" y="270" width="120" height="40" rx="8" fill="#e9dcc2"/><rect x="30" y="360" width="340" height="100" fill="#efe4cd" opacity=".9"/><circle cx="40" cy="120" r="5" fill="#f6e3b4"/><circle cx="360" cy="120" r="5" fill="#f6e3b4"/>`,
+  closet: `<rect width="400" height="500" fill="#120f0a"/>${[40,140,240].map(x=>`<rect x="${x}" y="40" width="96" height="420" fill="#f6e3b4" opacity=".06" stroke="${G}"/><path d="M${x+6} 44v412" stroke="#f6e3b4" stroke-width="2" opacity=".8"/><path d="M${x+10} 120h80" stroke="${G}" stroke-width="2"/>${Array.from({length:6},(_,j)=>`<path d="M${x+18+j*12} 122v${50+((j*7)%20)}" stroke="#8a6a2e" stroke-width="6"/>`).join("")}<path d="M${x+10} 250h80M${x+10} 330h80" stroke="${G}"/><rect x="${x+16}" y="262" width="66" height="14" fill="#3a2a17"/><rect x="${x+16}" y="300" width="66" height="14" fill="#3a2a17"/>`).join("")}<rect x="340" y="40" width="30" height="420" fill="#0b0a08" stroke="${G}"/>`,
+  sala: `<rect width="400" height="500" fill="#16120b"/>${Array.from({length:22},(_,i)=>`<rect x="${20+i*16}" y="30" width="9" height="440" fill="#4a3620"/>`).join("")}<rect x="90" y="150" width="220" height="125" fill="#050505" stroke="#2a2a2a" stroke-width="4"/><rect x="40" y="330" width="320" height="50" fill="#0e0c08" stroke="${G}"/><path d="M146 330v50M253 330v50" stroke="${G}"/><rect x="40" y="380" width="320" height="3" fill="#f6e3b4" opacity=".8"/>`,
+  office: `<rect width="400" height="500" fill="#18130c"/><rect x="40" y="40" width="320" height="200" fill="none" stroke="${G}"/><path d="M40 106h320M40 172h320M147 40v200M253 40v200" stroke="${G}"/><rect x="60" y="56" width="10" height="44" fill="#8a6a2e"/><rect x="74" y="62" width="10" height="38" fill="#c9a55a"/><rect x="88" y="54" width="10" height="46" fill="#4a3620"/><circle cx="300" cy="140" r="18" fill="#2c3a22"/><rect x="20" y="300" width="360" height="16" fill="#5a3f22" stroke="${G}"/><rect x="150" y="230" width="100" height="62" fill="#050505" stroke="#333"/><path d="M200 292v8" stroke="#333" stroke-width="4"/><rect x="270" y="316" width="90" height="120" fill="#3b2a17" stroke="${G}"/><path d="M270 356h90M270 396h90" stroke="${G}"/>`,
+  banho: `<rect width="400" height="500" fill="#1c1a16"/><path d="M0 0h400v500H0z" fill="url(#mar)" opacity=".4"/><rect x="110" y="60" width="180" height="180" rx="90" fill="#2a2a2a" stroke="${G}" stroke-width="5"/><rect x="60" y="300" width="280" height="14" fill="#efe9de"/><rect x="70" y="314" width="260" height="90" fill="#0e0c08" stroke="${G}"/><path d="M200 314v90M120 356h40M240 356h40" stroke="${G}" stroke-width="2"/><path d="M200 270v30h-20" stroke="${G}" stroke-width="4" fill="none"/><rect x="70" y="404" width="260" height="3" fill="#f6e3b4" opacity=".7"/>`
+};
+const trilho = document.getElementById("trilho");
+trilho.innerHTML = projetos.map(p => `
+  <a class="peca ig-link" href="${INSTAGRAM}" target="_blank" rel="noopener" draggable="false">
+    <div class="foto"><span class="tag">${p.tag}</span>
+      ${p.img ? `<img src="${p.img}" alt="${p.t}" draggable="false">` :
+      `<div class="il"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mar" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#777"/></linearGradient></defs>${desenhos[p.il]}</svg></div>`}
+    </div>
+    <h3>${p.t}</h3><p>${p.d}</p>
+  </a>`).join("");
+(() => {
+  const wrap = document.getElementById("trilhoWrap"), bar = document.getElementById("progresso");
+  let x = 0, alvo = 0, arrastando = false, inicio = 0, base = 0, moveu = 0;
+  const max = () => Math.max(0, trilho.scrollWidth - wrap.clientWidth);
+  wrap.addEventListener("pointerdown", e => { arrastando = true; inicio = e.clientX; base = alvo; moveu = 0; });
+  addEventListener("pointermove", e => { if (!arrastando) return; moveu = Math.abs(e.clientX - inicio); alvo = Math.min(max(), Math.max(0, base - (e.clientX - inicio) * 1.4)); });
+  addEventListener("pointerup", () => arrastando = false);
+  wrap.addEventListener("click", e => { if (moveu > 6) e.preventDefault(); }, true);
+  wrap.addEventListener("wheel", e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { alvo = Math.min(max(), Math.max(0, alvo + e.deltaX)); e.preventDefault(); } }, { passive: false });
+  (function loop(){ x += (alvo - x) * .09; trilho.style.transform = `translateX(${-x}px)`; bar.style.width = (max() ? 15 + x / max() * 85 : 100) + "%"; requestAnimationFrame(loop); })();
+})();
+
+/* ======================= SHOWROOM 3D (Three.js) ======================= */
+(function showroom(){
+  const host = document.getElementById("cena");
+  if (!window.THREE) { document.getElementById("sem3d").style.display = "grid"; return; }
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x14120e);
+  scene.fog = new THREE.Fog(0x14120e, 9, 18);
+  const camera = new THREE.PerspectiveCamera(38, 1, .1, 50);
+
+  /* ---------- texturas procedurais ---------- */
+  function madeira(c1, c2, veios = true){
+    const cv = document.createElement("canvas"); cv.width = cv.height = 512; const g = cv.getContext("2d");
+    g.fillStyle = c1; g.fillRect(0, 0, 512, 512);
+    if (veios) for (let i = 0; i < 140; i++) {
+      g.strokeStyle = c2; g.globalAlpha = Math.random() * .35 + .05; g.lineWidth = Math.random() * 2.5 + .5;
+      const y0 = Math.random() * 512, a = Math.random() * 8 + 2, f = Math.random() * .02 + .004, ph = Math.random() * 7;
+      g.beginPath(); for (let x = 0; x <= 512; x += 8) g.lineTo(x, y0 + Math.sin(x * f + ph) * a); g.stroke();
+    } else for (let i = 0; i < 4000; i++) { g.fillStyle = c2; g.globalAlpha = Math.random() * .05; g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); }
+    g.globalAlpha = 1;
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+  }
+  function marmore(){
+    const cv = document.createElement("canvas"); cv.width = cv.height = 1024; const g = cv.getContext("2d");
+    g.fillStyle = "#111"; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 26; i++) {
+      g.strokeStyle = i % 5 ? "rgba(220,220,220,.10)" : "rgba(236,211,155,.55)"; g.lineWidth = Math.random() * 2 + .4;
+      let x = Math.random() * 1024, y = 0; g.beginPath(); g.moveTo(x, y);
+      while (y < 1024) { x += (Math.random() - .5) * 60; y += Math.random() * 40 + 10; g.lineTo(x, y); } g.stroke();
+    }
+    const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; return t;
+  }
+
+  const ACABAMENTOS = [
+    { nome: "Preto Noir", cor: "#151412", veio: "#2a2824", liso: true, rough: .35 },
+    { nome: "Carvalho", cor: "#a77b4a", veio: "#5e3f1f", rough: .6 },
+    { nome: "Nogueira", cor: "#5a3a22", veio: "#2b1a0d", rough: .55 },
+    { nome: "Off White", cor: "#e9e2d4", veio: "#cfc6b4", liso: true, rough: .45 },
+    { nome: "Fendi", cor: "#8f8474", veio: "#776d5f", liso: true, rough: .5 },
+    { nome: "Freijó", cor: "#b8915e", veio: "#7d5a30", rough: .6 },
+    { nome: "Verde Musgo", cor: "#3c4634", veio: "#2a3224", liso: true, rough: .5 },
+    { nome: "Grafite", cor: "#3a3a3c", veio: "#2a2a2c", liso: true, rough: .4 }
+  ];
+  const matFrente = new THREE.MeshStandardMaterial({ roughness: .4, metalness: .05 });
+  const matCorpo = new THREE.MeshStandardMaterial({ map: madeira("#a77b4a", "#5e3f1f"), roughness: .6 });
+  const matOuro = new THREE.MeshStandardMaterial({ color: 0xd4b06a, metalness: 1, roughness: .22 });
+  const matInox = new THREE.MeshStandardMaterial({ color: 0x9a9a9a, metalness: 1, roughness: .3 });
+  const matPedra = new THREE.MeshStandardMaterial({ map: marmore(), roughness: .18, metalness: .1 });
+  const matVidro = new THREE.MeshPhysicalMaterial({ color: 0xc9b48a, transparent: true, opacity: .28, roughness: .05, metalness: .2 });
+  const matLed = new THREE.MeshBasicMaterial({ color: 0xffe2a8 });
+
+  function aplicarAcabamento(i){
+    const a = ACABAMENTOS[i];
+    if (matFrente.map) matFrente.map.dispose();
+    matFrente.map = madeira(a.cor, a.veio, !a.liso); matFrente.roughness = a.rough; matFrente.needsUpdate = true;
+    document.querySelectorAll(".amostra").forEach((el, j) => el.classList.toggle("ativa", j === i));
+  }
+  const amostras = document.getElementById("amostras");
+  ACABAMENTOS.forEach((a, i) => {
+    const el = document.createElement("div"); el.className = "amostra";
+    el.style.background = a.liso ? a.cor : `repeating-linear-gradient(8deg,${a.cor} 0 6px,${a.veio} 6px 7px,${a.cor} 7px 13px)`;
+    el.innerHTML = `<em>${a.nome}</em>`; el.title = a.nome; el.onclick = () => aplicarAcabamento(i);
+    amostras.appendChild(el);
+  });
+  amostras.style.marginBottom = "18px";
+
+  /* ---------- ambiente ---------- */
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: (() => { const t = madeira("#2a221a", "#1a140e"); t.repeat.set(10, 10); return t; })(), roughness: .8 }));
+  piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; scene.add(piso);
+  const parede = new THREE.Mesh(new THREE.PlaneGeometry(30, 10), new THREE.MeshStandardMaterial({ color: 0x23201b, roughness: .95 }));
+  parede.position.set(0, 5, -.36); parede.receiveShadow = true; scene.add(parede);
+
+  /* luzes */
+  scene.add(new THREE.HemisphereLight(0xfff1d6, 0x1a140c, .45));
+  const sol = new THREE.DirectionalLight(0xffe9c4, .9); sol.position.set(4, 7, 6); sol.castShadow = true;
+  sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); sol.shadow.bias = -.0005; scene.add(sol);
+  const contra = new THREE.PointLight(0xc9a55a, .6, 12); contra.position.set(-4, 3, 3); scene.add(contra);
+
+  const caixa = (w, h, d, mat, x, y, z, pai) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; (pai || scene).add(m); return m; };
+
+  const interativos = [], animaveis = [], puxadores = [];
+  function puxador(pai, x, y, z, vertical = true, comp = .16){
+    const p = caixa(vertical ? .014 : comp, vertical ? comp : .014, .02, matOuro, x, y, z, pai); puxadores.push(p); return p;
+  }
+
+  const L = 3.6, PROF = .58, ALT = .82, BASE_Y = .1, MOD = L / 6, X0 = -L / 2;
+  // rodapé e corpo inferior
+  caixa(L, BASE_Y, PROF - .06, new THREE.MeshStandardMaterial({ color: 0x0a0a0a }), 0, BASE_Y / 2, -.03);
+  caixa(L, ALT, .02, matCorpo, 0, BASE_Y + ALT / 2, -.33);
+  for (let i = 0; i <= 6; i++) caixa(.018, ALT, PROF, matCorpo, X0 + i * MOD, BASE_Y + ALT / 2, -.04);
+  // bancada de pedra
+  caixa(L + .12, .04, PROF + .1, matPedra, 0, BASE_Y + ALT + .02, 0);
+  // cooktop
+  caixa(.56, .008, .46, new THREE.MeshStandardMaterial({ color: 0x050505, roughness: .05, metalness: .4 }), X0 + MOD * 3, BASE_Y + ALT + .045, 0);
+  // cuba
+  caixa(.46, .01, .36, matInox, X0 + MOD * 1, BASE_Y + ALT + .042, 0);
+  const torneira = new THREE.Mesh(new THREE.TorusGeometry(.12, .012, 12, 24, Math.PI), matOuro);
+  torneira.position.set(X0 + MOD, BASE_Y + ALT + .04, -.2); scene.add(torneira);
+
+  /* porta com dobradiça */
+  function porta(i, lado){
+    const piv = new THREE.Group(), w = MOD - .008, h = ALT - .01, zF = PROF / 2 - .02;
+    const xh = lado < 0 ? X0 + i * MOD + .004 : X0 + (i + 1) * MOD - .004;
+    piv.position.set(xh, BASE_Y + ALT / 2, zF); scene.add(piv);
+    const folha = caixa(w, h, .02, matFrente, lado < 0 ? w / 2 : -w / 2, 0, 0, piv);
+    puxador(piv, lado < 0 ? w - .05 : -w + .05, h / 2 - .14, .02);
+    // prateleira interna
+    caixa(MOD - .03, .018, PROF - .1, matCorpo, X0 + i * MOD + MOD / 2, BASE_Y + ALT / 2, -.05);
+    const est = { tipo: "porta", piv, alvo: 0, atual: 0, lado, aberto: false, nome: "Porta" };
+    folha.userData.est = est; interativos.push(folha); animaveis.push(est); return est;
+  }
+  /* gaveteiro */
+  function gavetas(i){
+    const hs = [.22, .28, .3]; let y = BASE_Y + ALT;
+    hs.forEach(h => {
+      y -= h; const g = new THREE.Group(); g.position.set(X0 + i * MOD + MOD / 2, y + h / 2, 0); scene.add(g);
+      const w = MOD - .008, fr = caixa(w, h - .008, .02, matFrente, 0, 0, PROF / 2 - .02, g);
+      const fundo = new THREE.MeshStandardMaterial({ color: 0xe8e0d0, roughness: .8 });
+      caixa(w - .04, .01, PROF - .1, fundo, 0, -h / 2 + .03, -.02, g);
+      caixa(.01, h * .6, PROF - .1, fundo, -w / 2 + .02, -h / 2 + .03 + h * .3, -.02, g);
+      caixa(.01, h * .6, PROF - .1, fundo, w / 2 - .02, -h / 2 + .03 + h * .3, -.02, g);
+      caixa(w - .04, h * .6, .01, fundo, 0, -h / 2 + .03 + h * .3, -PROF / 2 + .04, g);
+      // utensílios dourados dentro
+      for (let k = 0; k < 3; k++) caixa(.02, .01, .2, matOuro, -.1 + k * .1, -h / 2 + .045, -.02, g);
+      puxador(g, 0, h / 2 - .05, PROF / 2, false, .3);
+      const est = { tipo: "gaveta", obj: g, alvo: 0, atual: 0, aberto: false, nome: "Gaveta" };
+      fr.userData.est = est; interativos.push(fr); animaveis.push(est);
+    });
+  }
+  porta(0, -1); porta(1, 1); gavetas(2); porta(3, -1); porta(4, 1); gavetas(5);
+
+  /* armários superiores basculantes com vidro + LED */
+  const SUP_Y = 1.55, SUP_H = .7, SUP_P = .34, SM = L / 4;
+  caixa(L, SUP_H, .02, matCorpo, 0, SUP_Y + SUP_H / 2, -.33);
+  caixa(L, .018, SUP_P, matCorpo, 0, SUP_Y, -.17); caixa(L, .018, SUP_P, matCorpo, 0, SUP_Y + SUP_H, -.17);
+  for (let i = 0; i <= 4; i++) caixa(.018, SUP_H, SUP_P, matCorpo, X0 + i * SM, SUP_Y + SUP_H / 2, -.17);
+  const led = caixa(L - .1, .012, .02, matLed, 0, SUP_Y - .012, -.06); led.castShadow = false;
+  const ledsLuz = [];
+  for (let i = 0; i < 4; i++) {
+    const s = new THREE.SpotLight(0xffd99a, 1.6, 2.2, Math.PI / 3, .6, 1.5);
+    s.position.set(X0 + SM * i + SM / 2, SUP_Y - .02, -.08); s.target.position.set(X0 + SM * i + SM / 2, 0, .1);
+    scene.add(s, s.target); ledsLuz.push(s);
+    // prateleira de vidro + objetos
+    caixa(SM - .04, .01, SUP_P - .06, matVidro, X0 + SM * i + SM / 2, SUP_Y + SUP_H / 2, -.17);
+    const vaso = new THREE.Mesh(new THREE.CylinderGeometry(.05, .035, .16, 24), i % 2 ? matOuro : new THREE.MeshStandardMaterial({ color: 0xefe6d6, roughness: .3 }));
+    vaso.position.set(X0 + SM * i + SM / 2 - .12, SUP_Y + .09, -.17); vaso.castShadow = true; scene.add(vaso);
+    const taca = new THREE.Mesh(new THREE.SphereGeometry(.05, 20, 16), matVidro); taca.position.set(X0 + SM * i + SM / 2 + .1, SUP_Y + SUP_H / 2 + .06, -.17); scene.add(taca);
+
+    const piv = new THREE.Group(); piv.position.set(X0 + SM * i + SM / 2, SUP_Y + SUP_H, 0); scene.add(piv);
+    const fw = SM - .01;
+    const moldura = new THREE.Group(); piv.add(moldura);
+    caixa(fw, .04, .02, matFrente, 0, -.02, 0, moldura); caixa(fw, .04, .02, matFrente, 0, -SUP_H + .02, 0, moldura);
+    caixa(.04, SUP_H, .02, matFrente, -fw / 2 + .02, -SUP_H / 2, 0, moldura); caixa(.04, SUP_H, .02, matFrente, fw / 2 - .02, -SUP_H / 2, 0, moldura);
+    const vidro = caixa(fw - .08, SUP_H - .08, .006, matVidro, 0, -SUP_H / 2, 0, moldura);
+    puxador(moldura, 0, -SUP_H + .035, .02, false, .22);
+    const est = { tipo: "basculante", piv, alvo: 0, atual: 0, aberto: false, nome: "Basculante" };
+    moldura.children.forEach(c => { c.userData.est = est; interativos.push(c); }); animaveis.push(est);
+  }
+
+  /* ilha com banquetas */
+  const ilha = new THREE.Group(); ilha.position.set(.2, 0, 2.3); scene.add(ilha);
+  caixa(1.9, .86, .7, matFrente, 0, .43, 0, ilha);
+  caixa(2.1, .04, .9, matPedra, 0, .88, 0, ilha);
+  for (let k = 0; k < 3; k++) {
+    const b = new THREE.Group(); b.position.set(-.6 + k * .6, 0, .75); ilha.add(b);
+    const assento = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .05, 32), new THREE.MeshStandardMaterial({ color: 0x2a1f15, roughness: .6 }));
+    assento.position.y = .66; assento.castShadow = true; b.add(assento);
+    const haste = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .64, 12), matOuro); haste.position.y = .33; b.add(haste);
+    const anel = new THREE.Mesh(new THREE.TorusGeometry(.12, .008, 8, 32), matOuro); anel.rotation.x = Math.PI / 2; anel.position.y = .25; b.add(anel);
+    const pe = new THREE.Mesh(new THREE.CylinderGeometry(.16, .18, .02, 32), matOuro); pe.position.y = .01; b.add(pe);
+  }
+  /* pendentes */
+  const pendentes = [];
+  for (let k = 0; k < 3; k++) {
+    const x = .2 - .65 + k * .65;
+    const fio = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1.2, 6), new THREE.MeshBasicMaterial({ color: 0x111111 }));
+    fio.position.set(x, 2.6, 2.3); scene.add(fio);
+    const cupula = new THREE.Mesh(new THREE.ConeGeometry(.14, .2, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0xd4b06a, metalness: 1, roughness: .25, side: THREE.DoubleSide }));
+    cupula.position.set(x, 1.95, 2.3); scene.add(cupula);
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(.04, 16, 12), matLed.clone()); lamp.position.set(x, 1.87, 2.3); scene.add(lamp);
+    const luz = new THREE.PointLight(0xffd59a, .7, 3, 2); luz.position.set(x, 1.82, 2.3); scene.add(luz);
+    pendentes.push({ lamp, luz });
+  }
+  /* nicho decorativo + planta */
+  const planta = new THREE.Group(); planta.position.set(2.25, 0, .2); scene.add(planta);
+  const vasoP = new THREE.Mesh(new THREE.CylinderGeometry(.18, .13, .45, 32), new THREE.MeshStandardMaterial({ color: 0x1b1b1b, roughness: .4 })); vasoP.position.y = .225; vasoP.castShadow = true; planta.add(vasoP);
+  const folhaMat = new THREE.MeshStandardMaterial({ color: 0x3f5a2c, roughness: .7, side: THREE.DoubleSide });
+  for (let k = 0; k < 14; k++) {
+    const f = new THREE.Mesh(new THREE.SphereGeometry(.12, 10, 8), folhaMat); f.scale.set(.35, 1.6, .9);
+    const a = k / 14 * Math.PI * 2; f.position.set(Math.cos(a) * .1, .7 + Math.random() * .25, Math.sin(a) * .1);
+    f.rotation.set(Math.sin(a) * .5, a, Math.cos(a) * .5); f.castShadow = true; planta.add(f);
+  }
+
+  aplicarAcabamento(0);
+
+  /* ---------- câmera orbital própria ---------- */
+  let teta = .55, fi = 1.08, raio = 7, tAlvo = teta, fAlvo = fi, rAlvo = raio, giro = true;
+  const foco = new THREE.Vector3(0, 1.05, .9);
+  let arrasta = false, px = 0, py = 0, movido = 0;
+  const cv = renderer.domElement;
+  cv.addEventListener("pointerdown", e => { arrasta = true; px = e.clientX; py = e.clientY; movido = 0; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => {
+    if (arrasta) { const dx = e.clientX - px, dy = e.clientY - py; movido += Math.abs(dx) + Math.abs(dy);
+      tAlvo -= dx * .006; fAlvo = Math.min(1.5, Math.max(.55, fAlvo - dy * .005)); px = e.clientX; py = e.clientY; }
+    hover(e);
+  });
+  cv.addEventListener("pointerup", e => { arrasta = false; if (movido < 6) clique(e); });
+  cv.addEventListener("wheel", e => { e.preventDefault(); rAlvo = Math.min(9.5, Math.max(3.2, rAlvo + e.deltaY * .004)); }, { passive: false });
+  tAlvo = Math.max(-1.2, Math.min(1.2, tAlvo));
+
+  /* ---------- clique / hover ---------- */
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), balao = document.getElementById("balao");
+  let sobre = null;
+  function pega(e){ const r = cv.getBoundingClientRect(); mouse.x = (e.clientX - r.left) / r.width * 2 - 1; mouse.y = -(e.clientY - r.top) / r.height * 2 + 1;
+    ray.setFromCamera(mouse, camera); const h = ray.intersectObjects(interativos, false)[0]; return h && h.object.userData.est; }
+  function hover(e){
+    const est = pega(e), r = host.getBoundingClientRect();
+    if (sobre && sobre !== est) sobre.brilho = 0;
+    sobre = est;
+    if (est) { est.brilho = 1; cv.style.cursor = "pointer"; balao.style.opacity = 1; balao.textContent = (est.aberto ? "Fechar " : "Abrir ") + est.nome.toLowerCase();
+      balao.style.left = e.clientX - r.left + "px"; balao.style.top = e.clientY - r.top + "px"; }
+    else { cv.style.cursor = ""; balao.style.opacity = 0; }
+  }
+  cv.addEventListener("pointerleave", () => { balao.style.opacity = 0; if (sobre) sobre.brilho = 0; sobre = null; });
+  function alternar(est, valor){
+    est.aberto = valor === undefined ? !est.aberto : valor;
+    const aberto = { porta: est.lado < 0 ? -1.75 : 1.75, gaveta: .42, basculante: -1.25 }[est.tipo];
+    est.alvo = est.aberto ? aberto : 0;
+  }
+  function clique(e){ const est = pega(e); if (est) { alternar(est); hover(e); giro = false; document.getElementById("chGiro").checked = false; } }
+
+  /* ---------- controles do painel ---------- */
+  let todosAbertos = false;
+  document.getElementById("btAbrir").onclick = function(){
+    todosAbertos = !todosAbertos; this.textContent = todosAbertos ? "Fechar tudo" : "Abrir tudo";
+    animaveis.forEach((est, i) => setTimeout(() => alternar(est, todosAbertos), i * 90));
+  };
+  document.getElementById("chGiro").onchange = e => giro = e.target.checked;
+  document.getElementById("chLed").onchange = e => {
+    const on = e.target.checked;
+    ledsLuz.forEach(s => s.intensity = on ? 1.6 : 0); led.material.color.set(on ? 0xffe2a8 : 0x333333);
+    pendentes.forEach(p => { p.luz.intensity = on ? .7 : 0; p.lamp.material.color.set(on ? 0xffe2a8 : 0x444444); });
+    renderer.toneMappingExposure = on ? 1.05 : .85;
+  };
+  document.getElementById("chPux").onchange = e => { const m = e.target.checked ? matOuro : matInox; puxadores.forEach(p => p.material = m); };
+
+  /* ---------- loop ---------- */
+  function tamanho(){ const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = w < 600 ? 50 : 38; camera.updateProjectionMatrix(); }
+  new ResizeObserver(tamanho).observe(host); tamanho();
+
+  let visivel = true;
+  new IntersectionObserver(es => visivel = es[0].isIntersecting).observe(host);
+  const relogio = new THREE.Clock();
+  (function render(){
+    requestAnimationFrame(render);
+    if (!visivel) return;
+    const t = relogio.getElapsedTime();
+    if (giro && !arrasta && !reduzido) tAlvo = Math.sin(t * .18) * .75;
+    teta += (tAlvo - teta) * .06; fi += (fAlvo - fi) * .06; raio += (rAlvo - raio) * .08;
+    camera.position.set(foco.x + raio * Math.sin(fi) * Math.sin(teta), foco.y + raio * Math.cos(fi), foco.z + raio * Math.sin(fi) * Math.cos(teta));
+    camera.lookAt(foco);
+    animaveis.forEach(est => {
+      est.atual += (est.alvo - est.atual) * .1;
+      if (est.tipo === "porta") est.piv.rotation.y = est.atual;
+      else if (est.tipo === "gaveta") est.obj.position.z = est.atual;
+      else est.piv.rotation.x = est.atual;
+    });
+    matOuro.emissive.setRGB(.08 + Math.sin(t * 2) * .03, .06, .02);
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+</body>
+</html>

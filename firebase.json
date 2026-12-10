@@ -1,0 +1,22 @@
+{
+  "hosting": {
+    "site": "thmoveis",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "firebase.cmd",
+      "**/.*",
+      "**/node_modules/**",
+      "ferramentas/**",
+      "publicar/**",
+      "docs/**",
+      "*.md",
+      "*.mp4",
+      "LICENSE"
+    ],
+    "cleanUrls": true,
+    "headers": [
+      { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}
