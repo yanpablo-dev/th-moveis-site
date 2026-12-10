@@ -287,8 +287,8 @@ em,.faixa span,.pilar .icone{font-style:normal!important}
     <svg><use href="#monograma"/></svg>
     <div><b>TH MÓVEIS</b><span>PLANEJADOS</span></div>
   </a>
-  <button class="burger" aria-label="Abrir menu"><i></i><i></i><i></i></button>
-  <div class="menu">
+  <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  <div class="menu" id="menu">
     <a href="#showroom">Showroom</a>
     <a href="#ambientes">Ambientes</a>
     <a href="#portfolio">Portfólio</a>
@@ -479,8 +479,15 @@ addEventListener("scroll", () => {
   flut.classList.toggle("on", scrollY > innerHeight * .8);
 }, { passive: true });
 const burger = document.querySelector(".burger"), menu = document.querySelector(".menu");
-burger.onclick = () => { burger.classList.toggle("on"); menu.classList.toggle("aberto"); };
-menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { burger.classList.remove("on"); menu.classList.remove("aberto"); }));
+// leitores de tela anunciam se o menu está aberto; Esc fecha e devolve o foco ao botão
+const abrirMenu = (aberto) => {
+  burger.classList.toggle("on", aberto); menu.classList.toggle("aberto", aberto);
+  burger.setAttribute("aria-expanded", String(aberto));
+  burger.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+};
+burger.onclick = () => abrirMenu(!menu.classList.contains("aberto"));
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => abrirMenu(false)));
+addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("aberto")) { abrirMenu(false); burger.focus(); } });
 
 /* ======================= REVELAR AO ROLAR ======================= */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } }), { threshold: .15 });
