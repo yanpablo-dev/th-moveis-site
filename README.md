@@ -49,7 +49,7 @@ A loja só tinha o Instagram para mostrar o trabalho. Faltava uma página própr
 |---|---|
 | <img src="docs/07-celular.jpg" width="300"> | <img src="docs/08-celular-menu.jpg" width="300"> |
 
-🎬 Vídeo de apresentação: [docs/apresentacao.mp4](docs/apresentacao.mp4)
+🎬 Vídeo de apresentação: [docs/apresentacao.mp4](docs/apresentacao.mp4) · versão curta para redes sociais (35 s, 4:5): [docs/video-linkedin.mp4](docs/video-linkedin.mp4)
 
 ## Tecnologias
 
